@@ -2,6 +2,7 @@
 name = "hcsn-visualization"
 version = "0.1.0"
 edition = "2021"
+license = "MIT"
 
 [dependencies]
 hcsn-rust = { path = "../hcsn-rust" }

@@ -1,6 +1,6 @@
-# The Obsidian Observer: HCSN Visualization Architecture 
+# HCSN Visualization Layer (The Obsidian Observer) 
 
-This directory contains the **Obsidian Observer**, a high-fidelity cinematic 3D environment designed for human monitoring of the HCSN topological engine.
+This repository contains the **Obsidian Observer**, the primary **Visualization engine** for the **[HCSN-Nexus](../README.md)** workspace. 
 
 ---
 

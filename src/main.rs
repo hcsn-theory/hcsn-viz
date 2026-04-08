@@ -30,14 +30,20 @@ async fn main() {
         run_simulation_loop(state_tx);
     });
 
-    let state_route = warp::path::end()
+    let ws_route = warp::path::end()
         .and(warp::ws())
         .map(move |ws: warp::ws::Ws| {
             let rx = tx.subscribe();
             ws.on_upgrade(move |socket| handle_client(socket, rx))
         });
 
-    warp::serve(state_route).run(([0, 0, 0, 0], 8765)).await;
+    let index_route = warp::path::end()
+        .and(warp::fs::file("index.html"));
+
+    let routes = ws_route.or(index_route);
+
+    println!("  HTTP      : http://localhost:8765");
+    warp::serve(routes).run(([0, 0, 0, 0], 8765)).await;
 }
 
 async fn handle_client(mut ws: warp::ws::WebSocket, mut rx: broadcast::Receiver<String>) {
