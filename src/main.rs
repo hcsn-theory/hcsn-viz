@@ -2,11 +2,9 @@ use hcsn_rust::hypergraph::{Hypergraph};
 use hcsn_rust::rewrite_engine::RewriteEngine;
 use hcsn_rust::observables::compute_omega;
 use warp::Filter;
-use tokio::sync::{broadcast, RwLock};
-use std::sync::Arc;
+use tokio::sync::broadcast;
 use serde_json::json;
 use std::collections::{HashSet, HashMap};
-use fixedbitset::FixedBitSet;
 
 const MAX_VERTICES: usize = 350;
 const MAX_EDGES: usize = 700;
@@ -83,6 +81,9 @@ fn run_simulation_loop(tx: broadcast::Sender<String>) {
         .unwrap_or(0.60);
 
     let mut engine = RewriteEngine::new(h, p_create, Some(1));
+    if std::env::var("HCSN_AGGRESSIVE_MODE").unwrap_or_else(|_| "0".to_string()) == "1" {
+        engine.mode = hcsn_rust::rewrite_engine::EmergenceMode::Control;
+    }
     engine.params.noise_bias = 0.0;
     engine.params.defect_injection = 0.0;
     engine.distance_memory_decay = 0.9;
